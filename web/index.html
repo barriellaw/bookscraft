@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BooksCraft — Accounting &amp; Finance</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f4f2ee; }
+    #bookscraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+               font: 16px system-ui, sans-serif; color: #3b3346; padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <canvas id="bookscraft_canvas"></canvas>
+  <div id="loading">Loading BooksCraft…</div>
+  <noscript>BooksCraft needs JavaScript and WebAssembly.</noscript>
+  <script type="module">
+    // Relative paths, so the app works under any base path or public address.
+    import init, { start } from './pkg/bookscraft.js';
+    try {
+      await init({ module_or_path: './pkg/bookscraft_bg.wasm' });
+      start('bookscraft_canvas');
+    } catch (e) {
+      document.getElementById('loading').textContent = 'BooksCraft could not start: ' + e;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[package]
+name = "bookscraft"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+default-run = "bookscraft"
+
+[lib]
+# rlib for the desktop app and server; cdylib for the browser build (wasm-bindgen).
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["gui"]
+# The egui interface, shared by the desktop app and the browser build.
+gui = ["dep:eframe", "dep:egui", "dep:egui_extras", "dep:image"]
+# Browser entry point (build with --target wasm32-unknown-unknown).
+web = ["gui", "dep:wasm-bindgen", "dep:wasm-bindgen-futures", "dep:web-sys"]
+
+[[bin]]
+name = "bookscraft"
+path = "src/main.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "bookscraft-server"
+path = "src/bin/bookscraft-server.rs"
+
+[dependencies]
+eframe = { version = "0.37.0", optional = true }
+egui_extras = { version = "0.37", optional = true }
+egui = { version = "0.37.0", optional = true }
+image = { version = "0.25.10", default-features = false, features = ["png"], optional = true }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+# Pinned: the wasm-bindgen command-line tool used to package the web build must match exactly.
+wasm-bindgen = { version = "=0.2.127", optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+web-sys = { version = "0.3", optional = true, features = [
+    "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Location",
+    "Request", "RequestInit", "RequestCredentials", "Response", "Headers", "Blob", "BlobPropertyBag", "Url",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = "0.30.13"
+
+[profile.release]
+opt-level = 2

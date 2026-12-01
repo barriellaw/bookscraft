@@ -1,0 +1,31 @@
+# BooksCraft web edition. Start with:  docker compose up -d --build
+# Then open http://localhost:8080 (or the web address you point at it, see DEPLOY.md).
+services:
+  bookscraft:
+    build: .
+    image: bookscraft:latest
+    restart: unless-stopped
+    ports:
+      # Put a reverse proxy (Caddy, nginx, Traefik...) with HTTPS in front before exposing this
+      # to the internet. "127.0.0.1:" keeps it reachable only from this machine and the proxy.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - bookscraft-data:/data
+    environment:
+      # Built-in sign-in. Each login must match a user id in the books
+      # (demo users: alex, jordan, sam, casey, riley, morgan, taylor). Change these passwords.
+      BOOKSCRAFT_USERS: "alex:change-me-please,jordan:change-me-too"
+      # The address people will use, shown on the Data page.
+      BOOKSCRAFT_PUBLIC_URL: "https://books.example.com"
+      # Serve under a sub-path instead, e.g. https://example.com/books
+      # BOOKSCRAFT_BASE_PATH: "/books"
+      # First start only: "demo" (sample company) or "blank" (empty books).
+      BOOKSCRAFT_SEED: "demo"
+      # When an apps platform signs people in for you, use this instead of BOOKSCRAFT_USERS:
+      # BOOKSCRAFT_AUTH: "proxy"
+      # BOOKSCRAFT_PROXY_HEADER: "X-Forwarded-User"
+      # BOOKSCRAFT_USER_MAP: "platform-login=alex,another-login=jordan"
+      # BOOKSCRAFT_FRAME_ANCESTORS: "'self' https://platform.example.com"
+
+volumes:
+  bookscraft-data:
