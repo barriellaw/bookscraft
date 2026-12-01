@@ -4,7 +4,7 @@ A desktop accounting and finance app for a small company, built in Rust with [eg
 
 **Status:** working prototype (v0.1.0). Data lives in a local file. No server, no live bank feeds and no multi-user backend yet.
 
-![BooksCraft financial dashboard](app/shots/now.png)
+![BooksCraft financial dashboard](shots/now.png)
 
 ## What it does
 
